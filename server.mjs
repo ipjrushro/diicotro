@@ -2544,9 +2544,7 @@ function getDocsRankForSlot(number) {
     if (slot >= 15 && slot <= 19) return { name: "SUB COMISAR", level: 3 };
     if (slot >= 20 && slot <= 24) return { name: "INSPECTOR PRINCIPAL", level: 2 };
     if (slot >= 25 && slot <= 29) return { name: "SUB INSPECTOR", level: 1 };
-    if (slot >= 30 && slot <= 42) return { name: "AGENT PRINCIPAL", level: 0 };
-    if (slot >= 43 && slot <= 59) return { name: "AGENT OPERATIV", level: -1 };
-    if (slot >= 60 && slot <= 80) return { name: "AGENT STAGIAR", level: -2 };
+    if (slot >= 30 && slot <= 80) return { name: "AGENT STAGIAR", level: -2 };
     return { name: "", level: 0 };
 }
 
