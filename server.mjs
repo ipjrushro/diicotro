@@ -266,15 +266,14 @@ const supabase = createClient(
 // GRADE DIICOT
 // ======================================================
 
-// IMPORTANT: INSPECTOR ROLE IDS
-// INSPECTOR DIICOT           = 1528758226416435213 (level 5)
-// INSPECTOR PRINCIPAL DIICOT = 1528758226416435214 (level 6)
-// Nu inversa aceste două ID-uri.
+// IMPORTANT: rolurile DIICOT sunt mapate după ID-ul Discord, nu după numele afișat.
+// Inspector Principal este inclus explicit; fără această intrare, OAuth nu îl recunoaște.
 const DIICOT_ROLES = [
     { id: "1528758226420633746", name: "PROCUROR ȘEF DIICOT", level: 9 },
     { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT DIICOT", level: 8 },
     { id: "1528758226420633744", name: "PROCUROR DIICOT", level: 7 },
     { id: "1528758226416435219", name: "COORDONATOR DIICOT", level: 6 },
+    { id: "1528758226416435214", name: "INSPECTOR PRINCIPAL DIICOT", level: 6 },
     { id: "1528758226416435217", name: "COMISAR-ȘEF DIICOT", level: 5 },
     { id: "1528758226416435216", name: "COMISAR DIICOT", level: 4 },
     { id: "1528758226416435213", name: "INSPECTOR DIICOT", level: 3 },
