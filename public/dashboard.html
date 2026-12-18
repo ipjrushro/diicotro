@@ -34011,6 +34011,20 @@ const query =
         const originalLabel = label?.textContent || "DESCARCĂ FIȘIERUL";
 
         try {
+            // Citim răspunsul ca text înainte de JSON pentru a afișa clar
+            // erorile Worker/Cloudflare în loc de "Unexpected end of JSON input".
+            async function readExportJson(response, endpointName) {
+                const raw = await response.text();
+                if (!raw.trim()) {
+                    throw new Error(`${endpointName}: răspuns gol (HTTP ${response.status}). Verifică Workers Logs.`);
+                }
+                try {
+                    return JSON.parse(raw);
+                } catch {
+                    throw new Error(`${endpointName}: răspuns invalid (HTTP ${response.status}): ${raw.slice(0, 180)}`);
+                }
+            }
+
             if (label) label.textContent = "PREGĂTESC PERSONALUL...";
 
             const personnelResponse = await fetch("/api/personnel", {
@@ -34021,7 +34035,7 @@ const query =
                 throw new Error(`Personal DIICOT: HTTP ${personnelResponse.status}`);
             }
 
-            const personnelPayload = await personnelResponse.json();
+            const personnelPayload = await readExportJson(personnelResponse, "Personal DIICOT");
             const personnel = Array.isArray(personnelPayload?.personnel)
                 ? personnelPayload.personnel
                 : [];
@@ -34038,7 +34052,7 @@ const query =
                 }
 
                 const params = new URLSearchParams();
-                params.set("limit", "4");
+                params.set("limit", "1");
                 if (cursor) params.set("cursor", cursor);
 
                 const reportsResponse = await fetch(
@@ -34059,7 +34073,7 @@ const query =
                     );
                 }
 
-                const payload = await reportsResponse.json();
+                const payload = await readExportJson(reportsResponse, "Export rapoarte");
                 const rows = Array.isArray(payload?.reports)
                     ? payload.reports
                     : [];
