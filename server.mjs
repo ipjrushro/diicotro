@@ -4996,7 +4996,7 @@ app.get(
 // ======================================================
 // EXPORT RAPOARTE — PAGINĂ LIGHTWEIGHT / CLOUDFLARE SAFE
 // Pentru TXT nu avem nevoie de URL-urile pozelor.
-// O pagină = 1 ListObjects + maximum 4 citiri JSON B2.
+// O pagină = 1 ListObjects + maximum 1 citire JSON B2 pentru consum minim.
 // Browserul cere paginile pe rând, deci 1000+ rapoarte nu ajung
 // niciodată într-o singură invocare Worker.
 // ======================================================
@@ -5014,10 +5014,7 @@ app.get(
             const page = await listB2ReportsPage(
                 null,
                 req.query.cursor || null,
-                Math.min(
-                    4,
-                    Math.max(1, Number(req.query.limit) || 4)
-                )
+                1
             );
 
             // Trimitem doar câmpurile necesare exportului.
