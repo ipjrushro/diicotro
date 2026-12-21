@@ -3243,20 +3243,52 @@ app.get(
                 );
             }
 
-            const roles =
-                Array.isArray(
-                    member.roles
-                )
+            // Discord OAuth poate returna un membru fără lista completă de
+            // roluri în anumite configurații. Confirmăm rolurile direct prin
+            // botul serverului DIICOT, folosind același GUILD_ID configurat.
+            let roles = Array.isArray(member.roles)
+                ? member.roles.map(String)
+                : [];
 
-                    ? member.roles
-                        .map(String)
+            if (BOT_TOKEN && GUILD_ID) {
+                try {
+                    const botMemberResponse = await fetch(
+                        `https://discord.com/api/v10/guilds/${GUILD_ID}/members/${discordUser.id}`,
+                        {
+                            headers: {
+                                Authorization: `Bot ${BOT_TOKEN}`
+                            }
+                        }
+                    );
 
-                    : [];
+                    const botMember = await botMemberResponse.json();
 
-            const rank =
-                getHighestDIICOTRole(
-                    roles
-                );
+                    if (botMemberResponse.ok && Array.isArray(botMember.roles)) {
+                        roles = botMember.roles.map(String);
+                    } else {
+                        console.warn(
+                            "[DIICOT AUTH] Nu am putut confirma rolurile prin bot:",
+                            botMemberResponse.status,
+                            botMember?.message || ""
+                        );
+                    }
+                } catch (roleFetchError) {
+                    console.warn(
+                        "[DIICOT AUTH] Verificarea rolurilor prin bot a eșuat:",
+                        roleFetchError?.message || roleFetchError
+                    );
+                }
+            }
+
+            const rank = getHighestDIICOTRole(roles);
+
+            console.log("[DIICOT AUTH]", {
+                discordUserId: discordUser.id,
+                guildId: GUILD_ID || "LIPSEȘTE",
+                roleCount: roles.length,
+                hasInspectorPrincipal: roles.includes("1528758226416435214"),
+                detectedRank: rank?.name || "FĂRĂ GRAD DIICOT"
+            });
 
             if (!rank) {
                 req.session.user = null;
