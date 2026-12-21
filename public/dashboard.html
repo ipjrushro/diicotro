@@ -13184,8 +13184,9 @@ h1,h2,h3{letter-spacing:-.4px}
 
 
                 <div
+                    id="leave-admin-panel"
                     class="dashboard-panel table-panel admin-only"
-                    style="margin-top:15px;"
+                    style="margin-top:15px; display:none;"
                 >
 
 
@@ -17597,6 +17598,12 @@ h1,h2,h3{letter-spacing:-.4px}
                     currentUser.rankLevel ||
                     0
                 ) >= 6;
+            const canManageLeave =
+                isAdmin ||
+                (Array.isArray(currentUser.roles) &&
+                    currentUser.roles.map(String).includes("1528758226407919639"));
+            document.getElementById("leave-admin-panel").style.display =
+                canManageLeave ? "" : "none";
 
 
             document.body.classList.toggle(
@@ -18818,7 +18825,7 @@ const query =
             personnel: () => loadPersonnel(),
             leave: async () => {
                 await loadLeave();
-                if (Number(currentUser?.rankLevel || 0) >= 6) {
+                if (canManageLeaveAccess()) {
                     await loadAdminLeave();
                 }
             },
@@ -25758,6 +25765,12 @@ const query =
     }
 
     document.getElementById("leave-reset-btn")?.addEventListener("click", resetLeaveAllowances);
+
+    function canManageLeaveAccess() {
+        return Number(currentUser?.rankLevel || 0) >= 6 ||
+            (Array.isArray(currentUser?.roles) &&
+                currentUser.roles.map(String).includes("1528758226407919639"));
+    }
 
     async function loadLeave() {
 
