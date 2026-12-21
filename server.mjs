@@ -268,13 +268,13 @@ const supabase = createClient(
 
 // IMPORTANT: INSPECTOR ROLE IDS
 // INSPECTOR DIICOT           = 1528758226416435213 (level 5)
-// INSPECTOR PRINCIPAL DIICOT = 1528758226416435214 (level 6)
+// INSPECTOR PRINCIPAL DIICOT = 1569348460950458368 (level 6)
 // Nu inversa aceste două ID-uri.
 const DIICOT_ROLES = [
     { id: "1528758226420633746", name: "PROCUROR ȘEF DIICOT", level: 9 },
     { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT DIICOT", level: 8 },
     { id: "1528758226420633744", name: "PROCUROR DIICOT", level: 7 },
-    { id: "1528758226416435214", name: "INSPECTOR PRINCIPAL DIICOT", level: 6 },
+    { id: "1569348460950458368", name: "INSPECTOR PRINCIPAL DIICOT", level: 6 },
     { id: "1528758226416435219", name: "COORDONATOR DIICOT", level: 6 },
     { id: "1528758226416435217", name: "COMISAR-ȘEF DIICOT", level: 5 },
     { id: "1528758226416435216", name: "COMISAR DIICOT", level: 4 },
@@ -3243,52 +3243,20 @@ app.get(
                 );
             }
 
-            // Discord OAuth poate returna un membru fără lista completă de
-            // roluri în anumite configurații. Confirmăm rolurile direct prin
-            // botul serverului DIICOT, folosind același GUILD_ID configurat.
-            let roles = Array.isArray(member.roles)
-                ? member.roles.map(String)
-                : [];
+            const roles =
+                Array.isArray(
+                    member.roles
+                )
 
-            if (BOT_TOKEN && GUILD_ID) {
-                try {
-                    const botMemberResponse = await fetch(
-                        `https://discord.com/api/v10/guilds/${GUILD_ID}/members/${discordUser.id}`,
-                        {
-                            headers: {
-                                Authorization: `Bot ${BOT_TOKEN}`
-                            }
-                        }
-                    );
+                    ? member.roles
+                        .map(String)
 
-                    const botMember = await botMemberResponse.json();
+                    : [];
 
-                    if (botMemberResponse.ok && Array.isArray(botMember.roles)) {
-                        roles = botMember.roles.map(String);
-                    } else {
-                        console.warn(
-                            "[DIICOT AUTH] Nu am putut confirma rolurile prin bot:",
-                            botMemberResponse.status,
-                            botMember?.message || ""
-                        );
-                    }
-                } catch (roleFetchError) {
-                    console.warn(
-                        "[DIICOT AUTH] Verificarea rolurilor prin bot a eșuat:",
-                        roleFetchError?.message || roleFetchError
-                    );
-                }
-            }
-
-            const rank = getHighestDIICOTRole(roles);
-
-            console.log("[DIICOT AUTH]", {
-                discordUserId: discordUser.id,
-                guildId: GUILD_ID || "LIPSEȘTE",
-                roleCount: roles.length,
-                hasInspectorPrincipal: roles.includes("1528758226416435214"),
-                detectedRank: rank?.name || "FĂRĂ GRAD DIICOT"
-            });
+            const rank =
+                getHighestDIICOTRole(
+                    roles
+                );
 
             if (!rank) {
                 req.session.user = null;
