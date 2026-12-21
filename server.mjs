@@ -268,13 +268,13 @@ const supabase = createClient(
 
 // IMPORTANT: INSPECTOR ROLE IDS
 // INSPECTOR DIICOT           = 1528758226416435213 (level 5)
-// INSPECTOR PRINCIPAL DIICOT = 1569348460950458368 (level 6)
+// INSPECTOR PRINCIPAL DIICOT = 1528758226416435214 (level 6)
 // Nu inversa aceste două ID-uri.
 const DIICOT_ROLES = [
     { id: "1528758226420633746", name: "PROCUROR ȘEF DIICOT", level: 9 },
     { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT DIICOT", level: 8 },
     { id: "1528758226420633744", name: "PROCUROR DIICOT", level: 7 },
-    { id: "1569348460950458368", name: "INSPECTOR PRINCIPAL DIICOT", level: 6 },
+    { id: "1528758226416435214", name: "INSPECTOR PRINCIPAL DIICOT", level: 6 },
     { id: "1528758226416435219", name: "COORDONATOR DIICOT", level: 6 },
     { id: "1528758226416435217", name: "COMISAR-ȘEF DIICOT", level: 5 },
     { id: "1528758226416435216", name: "COMISAR DIICOT", level: 4 },
@@ -2957,6 +2957,28 @@ function requireSanctionManager(req, res, next) {
 // ADMIN / CONDUCERE MIDDLEWARE
 // COORDONATOR DIICOT (level 6) sau mai sus; acces explicit pentru ID autorizat.
 // ======================================================
+// Acces separat pentru gestionarea concediilor/învoirilor:
+ // conducerea DIICOT + Responsabil Învoiri/Demisii.
+function requireLeaveManager(req, res, next) {
+    const user = req.session?.user;
+    if (!user) {
+        return res.status(401).json({
+            error: "Trebuie să fii autentificat prin HUB MAI.",
+            hub: "https://mairushro.mairushro.workers.dev/"
+        });
+    }
+    const roles = Array.isArray(user.roles) ? user.roles.map(String) : [];
+    const isLeaveResponsible = roles.includes("1528758226407919639");
+    const isExplicitlyAuthorized = String(user.id || "") === "1315733546312142921";
+    const isCoordinatorOrAbove = Boolean(user.rankRoleId) && Number(user.rankLevel || 0) >= 6;
+    if (!isLeaveResponsible && !isExplicitlyAuthorized && !isCoordinatorOrAbove) {
+        return res.status(403).json({
+            error: "Doar conducerea DIICOT sau Responsabilul Învoiri/Demisii poate gestiona cererile."
+        });
+    }
+    next();
+}
+
 function requireAdmin(req, res, next) {
     const user = req.session?.user;
 
@@ -6546,7 +6568,7 @@ app.post(
 app.get(
     "/api/admin/leave",
 
-    requireAdmin,
+    requireLeaveManager,
 
     async (
         req,
@@ -6629,7 +6651,7 @@ app.get(
 app.patch(
     "/api/admin/leave/:id/decision",
 
-    requireAdmin,
+    requireLeaveManager,
 
     async (
         req,
