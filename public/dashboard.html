@@ -13344,7 +13344,7 @@ h1,h2,h3{letter-spacing:-.4px}
                             style="margin:0;"
                         >
                             <span>SLOTURI D-01 — D-99</span>
-                            <strong>60</strong>
+                            <strong>99</strong>
                         </span>
 
                     </div>
@@ -17873,38 +17873,34 @@ const query =
                 .trim()
                 .toLowerCase();
 
-        // Afișăm registrul activ D-01..D-99. Sloturile D-63..D-99 sunt AGENT STAGIAR.
+        // Afișăm toate cele 99 de sloturi DOCS, inclusiv cele libere.
+        // Gradul este determinat strict după intervalele oficiale D-01..D-99.
         const getRankForDocsCallsign = callsign => {
             const match = String(callsign || "").trim().toUpperCase().match(/^D-(\d{1,2})$/);
             if (!match) return "";
             const slot = Number(match[1]);
-            const ranksBySlot = {
-                1: "PROCUROR ȘEF",
-                2: "PROCUROR ȘEF ADJUNCT", 3: "PROCUROR ȘEF ADJUNCT",
-                4: "PROCUROR", 5: "PROCUROR",
-                6: "COORDONATOR", 7: "COORDONATOR",
-                8: "COMISAR ȘEF", 9: "COMISAR ȘEF",
-                10: "COMISAR", 11: "COMISAR", 12: "COMISAR", 13: "COMISAR",
-                14: "INSPECTOR PRINCIPAL", 15: "INSPECTOR PRINCIPAL", 16: "INSPECTOR PRINCIPAL", 17: "INSPECTOR PRINCIPAL",
-                18: "INSPECTOR", 19: "INSPECTOR", 20: "INSPECTOR", 21: "INSPECTOR", 22: "INSPECTOR",
-                23: "AGENT PRINCIPAL", 24: "AGENT PRINCIPAL", 25: "AGENT PRINCIPAL", 26: "AGENT PRINCIPAL", 27: "AGENT PRINCIPAL", 28: "AGENT PRINCIPAL", 29: "AGENT PRINCIPAL",
-                30: "AGENT STAGIAR", 31: "AGENT STAGIAR", 32: "AGENT STAGIAR", 33: "AGENT STAGIAR", 34: "AGENT STAGIAR", 35: "AGENT STAGIAR", 36: "AGENT STAGIAR", 37: "AGENT STAGIAR", 38: "AGENT STAGIAR", 39: "AGENT STAGIAR", 40: "AGENT STAGIAR",
-                41: "AGENT STAGIAR", 42: "AGENT STAGIAR", 43: "AGENT STAGIAR", 44: "AGENT STAGIAR", 45: "AGENT STAGIAR", 46: "AGENT STAGIAR", 47: "AGENT STAGIAR", 48: "AGENT STAGIAR", 49: "AGENT STAGIAR", 50: "AGENT STAGIAR", 51: "AGENT STAGIAR", 52: "AGENT STAGIAR", 53: "AGENT STAGIAR", 54: "AGENT STAGIAR", 55: "AGENT STAGIAR", 56: "AGENT STAGIAR", 57: "AGENT STAGIAR", 58: "AGENT STAGIAR", 59: "AGENT STAGIAR", 60: "AGENT STAGIAR"
-            };
-            return ranksBySlot[slot] || "";
+            if (slot === 1) return "PROCUROR ȘEF";
+            if (slot >= 2 && slot <= 3) return "PROCUROR ȘEF ADJUNCT";
+            if (slot >= 4 && slot <= 5) return "PROCUROR";
+            if (slot >= 6 && slot <= 7) return "COORDONATOR";
+            if (slot >= 8 && slot <= 10) return "COMISAR-ȘEF";
+            if (slot >= 11 && slot <= 14) return "COMISAR";
+            if (slot >= 15 && slot <= 19) return "SUB-COMISAR";
+            if (slot >= 20 && slot <= 24) return "INSPECTOR PRINCIPAL";
+            if (slot >= 25 && slot <= 28) return "INSPECTOR";
+            if (slot >= 29 && slot <= 34) return "SUB-INSPECTOR";
+            if (slot >= 35 && slot <= 44) return "AGENT PRINCIPAL";
+            if (slot >= 45 && slot <= 62) return "AGENT OPERATIV";
+            if (slot >= 63 && slot <= 99) return "AGENT STAGIAR";
+            return "";
         };
 
-        // Registrul afișează cele 60 de locuri active.
-        // Gradul fiecărui rând este stabilit automat după intervalul callsign-ului.
         const activeDocsRows = docsRows
             .filter(row => {
                 const match = String(row?.callsign || "").trim().toUpperCase().match(/^D-(\d{1,2})$/);
-                return Boolean(match) && Number(match[1]) >= 1 && Number(match[1]) <= 60;
+                return Boolean(match) && Number(match[1]) >= 1 && Number(match[1]) <= 99;
             })
-            .map(row => ({
-                ...row,
-                rank: getRankForDocsCallsign(row.callsign)
-            }))
+            .map(row => ({ ...row, rank: getRankForDocsCallsign(row.callsign) }))
             .sort((a, b) => Number(String(a.callsign).match(/\d+/)?.[0] || 0) - Number(String(b.callsign).match(/\d+/)?.[0] || 0));
 
         const filtered =
@@ -17945,9 +17941,9 @@ const query =
         const occupiedDocs = activeDocsRows.filter(row => {
             const callsign = String(row?.callsign || "").trim();
             const hasIdentity = Boolean(String(row?.fullName || "").trim() || String(row?.discord || "").trim() || String(row?.internalId || "").trim());
-            return /^D-(?:0?[1-9]|[1-5]\d|60)$/.test(callsign) && hasIdentity;
+            return /^D-(?:0?[1-9]|[1-9]\d)$/.test(callsign) && hasIdentity;
         }).length;
-        const slotsDocs = 60;
+        const slotsDocs = 99;
         const occupiedEl = document.getElementById("docs-stat-occupied");
         const freeEl = document.getElementById("docs-stat-free");
         const slotsEl = document.getElementById("docs-stat-slots");
