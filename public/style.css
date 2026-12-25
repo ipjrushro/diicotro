@@ -9,7 +9,7 @@ html {
 }
 
 body {
-    background: #08060c;
+    background: #070809;
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
@@ -34,8 +34,8 @@ body {
     background:
         linear-gradient(
             90deg,
-            #1d152a,
-            #211831
+            #1a1b1e,
+            #1e2023
         );
 
     border-bottom:
@@ -64,8 +64,8 @@ body {
     background:
         linear-gradient(
             135deg,
-            #ff742e,
-            #b53c00
+            #ee293d,
+            #9b0d1b
         );
 
     color: #080808;
@@ -76,7 +76,7 @@ body {
     border-radius: 7px;
 
     box-shadow:
-        0 0 25px rgba(255,99,20,0.15);
+        0 0 25px rgba(236,19,41,0.15);
 }
 
 
@@ -90,7 +90,7 @@ body {
 .brand-text span {
     display: block;
 
-    color: #ff5b09;
+    color: #e21227;
 
     font-size: 9px;
     letter-spacing: 2.5px;
@@ -106,8 +106,8 @@ body {
 .login-btn {
     text-decoration: none;
 
-    color: #1d152a;
-    background: #f6f4f9;
+    color: #1a1b1e;
+    background: #f6f6f7;
 
     padding: 13px 23px;
 
@@ -122,12 +122,12 @@ body {
 
 
 .login-btn:hover {
-    background: #ff6314;
+    background: #ec1329;
 
     transform: translateY(-2px);
 
     box-shadow:
-        0 7px 25px rgba(255,99,20,0.20);
+        0 7px 25px rgba(236,19,41,0.20);
 }
 
 
@@ -166,10 +166,10 @@ body {
 
     object-fit: cover;
 
-    border: 2px solid #ff6314;
+    border: 2px solid #ec1329;
 
     box-shadow:
-        0 0 16px rgba(255,99,20,0.22);
+        0 0 16px rgba(236,19,41,0.22);
 }
 
 
@@ -199,7 +199,7 @@ body {
 
 
 .user-info span {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 9px;
 
@@ -214,7 +214,7 @@ body {
 .logout-btn {
     text-decoration: none;
 
-    color: #a39cb7;
+    color: #9ea7b5;
 
     font-size: 9px;
 
@@ -237,10 +237,10 @@ body {
     color: #ffffff;
 
     border-color:
-        rgba(255,99,20,0.40);
+        rgba(236,19,41,0.40);
 
     background:
-        rgba(255,99,20,0.05);
+        rgba(236,19,41,0.05);
 }
 
 
@@ -265,21 +265,21 @@ body {
 
         radial-gradient(
             circle at 75% 45%,
-            rgba(255,99,20,0.14),
+            rgba(236,19,41,0.14),
             transparent 28%
         ),
 
         radial-gradient(
             circle at 20% 50%,
-            rgba(71,28,200,0.12),
+            rgba(106,112,122,0.12),
             transparent 30%
         ),
 
         linear-gradient(
             115deg,
-            #0b0811 0%,
-            #0c0911 48%,
-            #0c0603 100%
+            #0a0b0c 0%,
+            #0b0b0c 48%,
+            #0a0404 100%
         );
 }
 
@@ -298,7 +298,7 @@ body {
     border-radius: 50%;
 
     border:
-        1px solid rgba(255,99,20,0.06);
+        1px solid rgba(236,19,41,0.06);
 }
 
 
@@ -316,7 +316,7 @@ body {
     border-radius: 50%;
 
     border:
-        1px solid rgba(255,99,20,0.04);
+        1px solid rgba(236,19,41,0.04);
 }
 
 
@@ -329,7 +329,7 @@ body {
         linear-gradient(
             180deg,
             transparent 60%,
-            #08060c 100%
+            #070809 100%
         );
 }
 
@@ -347,7 +347,7 @@ body {
         translateY(-50%);
 
     background:
-        rgba(255,99,20,0.05);
+        rgba(236,19,41,0.05);
 
     filter: blur(100px);
 
@@ -376,12 +376,12 @@ body {
     padding: 10px 16px;
 
     border:
-        1px solid rgba(255,99,20,0.25);
+        1px solid rgba(236,19,41,0.25);
 
     background:
-        rgba(255,99,20,0.04);
+        rgba(236,19,41,0.04);
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 10px;
 
@@ -408,10 +408,10 @@ body {
 .hero h1 span {
     display: block;
 
-    color: #ff6314;
+    color: #ec1329;
 
     text-shadow:
-        0 0 50px rgba(255,99,20,0.12);
+        0 0 50px rgba(236,19,41,0.12);
 }
 
 
@@ -420,7 +420,7 @@ body {
 
     margin-top: 35px;
 
-    color: #a39cb7;
+    color: #9ea7b5;
 
     font-size: 17px;
 
@@ -456,17 +456,17 @@ body {
 .primary-btn {
     color: #101010;
 
-    background: #ff6314;
+    background: #ec1329;
 }
 
 
 .primary-btn:hover {
-    background: #ff8f56;
+    background: #f04c5c;
 
     transform: translateY(-3px);
 
     box-shadow:
-        0 10px 30px rgba(255,99,20,0.20);
+        0 10px 30px rgba(236,19,41,0.20);
 }
 
 
@@ -515,13 +515,13 @@ body {
         rotate(45deg);
 
     border:
-        2px solid #ff6314;
+        2px solid #ec1329;
 
     background:
-        rgba(5,4,8,0.82);
+        rgba(5,5,5,0.82);
 
     box-shadow:
-        0 0 45px rgba(255,99,20,0.22);
+        0 0 45px rgba(236,19,41,0.22);
 
     display: flex;
     align-items: center;
@@ -538,7 +538,7 @@ body {
 
 
 .diamond-icon {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 35px;
 
@@ -560,7 +560,7 @@ body {
 
     margin-top: 8px;
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 8px;
 
@@ -584,7 +584,7 @@ body {
 
     gap: 17px;
 
-    background: #08060c;
+    background: #070809;
 }
 
 
@@ -600,8 +600,8 @@ body {
     background:
         linear-gradient(
             145deg,
-            #181224,
-            #0c0912
+            #16181a,
+            #0b0c0d
         );
 
     border:
@@ -616,7 +616,7 @@ body {
         translateY(-5px);
 
     border-color:
-        rgba(255,99,20,0.30);
+        rgba(236,19,41,0.30);
 
     box-shadow:
         0 15px 50px rgba(0,0,0,0.35);
@@ -639,7 +639,7 @@ body {
 
 
 .feature-icon {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 25px;
 
@@ -673,7 +673,7 @@ body {
 
     margin-top: 28px;
 
-    background: #ff6314;
+    background: #ec1329;
 
     transition: 0.3s;
 }
@@ -701,7 +701,7 @@ footer {
     border-top:
         1px solid rgba(255,255,255,0.05);
 
-    background: #09070d;
+    background: #08090a;
 
     color: #5f6876;
 
@@ -712,7 +712,7 @@ footer {
 
 
 footer span {
-    color: #b43c00;
+    color: #9a0d1b;
 }
 
 
@@ -876,7 +876,7 @@ footer span {
 ========================= */
 
 .dashboard-body {
-    background: #0a070e;
+    background: #09090a;
     min-height: 100vh;
 }
 
@@ -889,7 +889,7 @@ footer span {
 
     padding: 0 35px;
 
-    background: #191226;
+    background: #17181b;
 
     border-bottom:
         1px solid rgba(255,255,255,0.06);
@@ -906,7 +906,7 @@ footer span {
 }
 
 .dashboard-sidebar {
-    background: #0f0b16;
+    background: #0d0e10;
 
     border-right:
         1px solid rgba(255,255,255,0.06);
@@ -955,10 +955,10 @@ footer span {
     color: #ffffff;
 
     background:
-        rgba(255,99,20,0.05);
+        rgba(236,19,41,0.05);
 
     border-left-color:
-        #ff6314;
+        #ec1329;
 }
 
 .logout-sidebar {
@@ -973,10 +973,10 @@ footer span {
     background:
         radial-gradient(
             circle at 80% 0%,
-            rgba(255,99,20,0.05),
+            rgba(236,19,41,0.05),
             transparent 25%
         ),
-        #0a070e;
+        #09090a;
 }
 
 .dashboard-section {
@@ -989,7 +989,7 @@ footer span {
 
 .dashboard-kicker,
 .section-title span {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 10px;
 
@@ -1007,7 +1007,7 @@ footer span {
 .dashboard-welcome p {
     margin-top: 7px;
 
-    color: #88819c;
+    color: #7f8c9e;
 
     font-size: 12px;
 
@@ -1031,8 +1031,8 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            #1a1326,
-            #100b17
+            #18191b,
+            #0e0f11
         );
 
     border:
@@ -1058,7 +1058,7 @@ footer span {
 
     font-size: 34px;
 
-    color: #ff6314;
+    color: #ec1329;
 }
 
 .dashboard-panel {
@@ -1069,8 +1069,8 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            #181224,
-            #0e0a15
+            #16181a,
+            #0d0e0f
         );
 
     border:
@@ -1120,7 +1120,7 @@ footer span {
 }
 
 .form-group label {
-    color: #afaac0;
+    color: #abb3bf;
 
     font-size: 10px;
 
@@ -1136,7 +1136,7 @@ footer span {
 
     padding: 14px;
 
-    background: #0c0912;
+    background: #0b0c0d;
 
     color: #ffffff;
 
@@ -1154,7 +1154,7 @@ footer span {
 .form-group select:focus,
 .form-group textarea:focus {
     border-color:
-        rgba(255,99,20,0.55);
+        rgba(236,19,41,0.55);
 }
 
 .dashboard-submit {
@@ -1223,7 +1223,7 @@ footer span {
 #report-images {
     cursor: pointer;
 
-    color: #948da8;
+    color: #8c98a9;
 }
 
 
@@ -1232,11 +1232,11 @@ footer span {
 
     padding: 11px 16px;
 
-    border: 1px solid rgba(255,99,20, 0.35);
+    border: 1px solid rgba(236,19,41, 0.35);
 
-    background: rgba(255,99,20, 0.08);
+    background: rgba(236,19,41, 0.08);
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 10px;
 
@@ -1251,9 +1251,9 @@ footer span {
 
 
 #report-images::file-selector-button:hover {
-    background: #ff6314;
+    background: #ec1329;
 
-    color: #0c0912;
+    color: #0b0c0d;
 }
 
 
@@ -1276,9 +1276,9 @@ footer span {
     object-fit: cover;
 
     border:
-        1px solid rgba(255,99,20, 0.25);
+        1px solid rgba(236,19,41, 0.25);
 
-    background: #09070e;
+    background: #08090a;
 }
 
 
@@ -1287,7 +1287,7 @@ footer span {
 
     margin-top: 5px;
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 11px;
 
@@ -1310,15 +1310,15 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            #181224,
-            #0d0a14
+            #16181a,
+            #0c0d0e
         );
 
     border:
         1px solid rgba(255,255,255,0.07);
 
     border-left:
-        2px solid #ff6314;
+        2px solid #ec1329;
 }
 
 
@@ -1333,7 +1333,7 @@ footer span {
 
 
 .report-type {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 9px;
 
@@ -1356,12 +1356,12 @@ footer span {
     padding: 7px 10px;
 
     border:
-        1px solid rgba(255,99,20, 0.25);
+        1px solid rgba(236,19,41, 0.25);
 
     background:
-        rgba(255,99,20, 0.05);
+        rgba(236,19,41, 0.05);
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 8px;
 
@@ -1376,7 +1376,7 @@ footer span {
 .report-description {
     margin-top: 18px;
 
-    color: #a29bb5;
+    color: #9ca5b4;
 
     font-size: 12px;
 
@@ -1414,14 +1414,14 @@ footer span {
     transform: translateY(-2px);
 
     border-color:
-        rgba(255,99,20, 0.6);
+        rgba(236,19,41, 0.6);
 }
 
 
 .report-no-images {
     margin-top: 18px;
 
-    color: #615672;
+    color: #535860;
 
     font-size: 10px;
 }
@@ -1460,12 +1460,12 @@ footer span {
 
     padding: 30px 5px;
 
-    color: #958ea8;
+    color: #8d98a9;
 }
 
 
 .recent-report strong {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 10px;
 }
@@ -1481,7 +1481,7 @@ footer span {
 .recent-report small {
     margin-left: auto;
 
-    color: #6b607f;
+    color: #5d626a;
 
     font-size: 9px;
 }
@@ -1551,7 +1551,7 @@ footer span {
 #report-images {
     cursor: pointer;
 
-    color: #9790aa;
+    color: #8f9aab;
 }
 
 
@@ -1561,12 +1561,12 @@ footer span {
     padding: 11px 17px;
 
     background:
-        rgba(255,99,20, 0.08);
+        rgba(236,19,41, 0.08);
 
     border:
-        1px solid rgba(255,99,20, 0.3);
+        1px solid rgba(236,19,41, 0.3);
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 9px;
 
@@ -1579,9 +1579,9 @@ footer span {
 
 
 #report-images::file-selector-button:hover {
-    background: #ff6314;
+    background: #ec1329;
 
-    color: #08060c;
+    color: #070809;
 }
 
 
@@ -1603,7 +1603,7 @@ footer span {
     object-fit: cover;
 
     border:
-        1px solid rgba(255,99,20, 0.3);
+        1px solid rgba(236,19,41, 0.3);
 }
 
 
@@ -1612,7 +1612,7 @@ footer span {
 
     margin-top: 5px;
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 11px;
 
@@ -1637,15 +1637,15 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            #181224,
-            #0d0a14
+            #16181a,
+            #0c0d0e
         );
 
     border:
         1px solid rgba(255,255,255,0.07);
 
     border-left:
-        2px solid #ff6314;
+        2px solid #ec1329;
 }
 
 
@@ -1661,7 +1661,7 @@ footer span {
 
 
 .report-type {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 9px;
 
@@ -1684,12 +1684,12 @@ footer span {
     padding: 7px 11px;
 
     background:
-        rgba(255,99,20,0.07);
+        rgba(236,19,41,0.07);
 
     border:
-        1px solid rgba(255,99,20,0.25);
+        1px solid rgba(236,19,41,0.25);
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 8px;
 
@@ -1702,7 +1702,7 @@ footer span {
 .report-description {
     margin-top: 20px;
 
-    color: #a099b4;
+    color: #9aa4b3;
 
     line-height: 1.7;
 
@@ -1750,7 +1750,7 @@ footer span {
         translateY(-3px);
 
     border-color:
-        #ff6314;
+        #ec1329;
 }
 
 
@@ -1768,7 +1768,7 @@ footer span {
     border-top:
         1px solid rgba(255,255,255,0.05);
 
-    color: #605975;
+    color: #60666e;
 
     font-size: 9px;
 
@@ -1788,7 +1788,7 @@ footer span {
 
 
 .recent-report strong {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 10px;
 }
@@ -1804,7 +1804,7 @@ footer span {
 .recent-report small {
     margin-left: auto;
 
-    color: #6b607d;
+    color: #5c626a;
 
     font-size: 9px;
 }
@@ -1871,7 +1871,7 @@ footer span {
 
 #report-images {
     cursor: pointer;
-    color: #9790aa;
+    color: #8f9aab;
 }
 
 #report-images::file-selector-button {
@@ -1879,12 +1879,12 @@ footer span {
     padding: 11px 17px;
 
     background:
-        rgba(255,99,20, 0.08);
+        rgba(236,19,41, 0.08);
 
     border:
-        1px solid rgba(255,99,20, 0.3);
+        1px solid rgba(236,19,41, 0.3);
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 9px;
     font-weight: 900;
@@ -1894,8 +1894,8 @@ footer span {
 }
 
 #report-images::file-selector-button:hover {
-    background: #ff6314;
-    color: #08060c;
+    background: #ec1329;
+    color: #070809;
 }
 
 .image-preview-grid {
@@ -1912,14 +1912,14 @@ footer span {
     object-fit: cover;
 
     border:
-        1px solid rgba(255,99,20, 0.3);
+        1px solid rgba(236,19,41, 0.3);
 }
 
 .report-message {
     min-height: 20px;
     margin-top: 5px;
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 11px;
     font-weight: 800;
@@ -1939,15 +1939,15 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            #181224,
-            #0d0a14
+            #16181a,
+            #0c0d0e
         );
 
     border:
         1px solid rgba(255,255,255,0.07);
 
     border-left:
-        2px solid #ff6314;
+        2px solid #ec1329;
 }
 
 .report-card-header {
@@ -1958,7 +1958,7 @@ footer span {
 }
 
 .report-type {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 9px;
     font-weight: 900;
@@ -1977,12 +1977,12 @@ footer span {
     padding: 7px 11px;
 
     background:
-        rgba(255,99,20,0.07);
+        rgba(236,19,41,0.07);
 
     border:
-        1px solid rgba(255,99,20,0.25);
+        1px solid rgba(236,19,41,0.25);
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 8px;
     font-weight: 900;
@@ -1992,7 +1992,7 @@ footer span {
 .report-description {
     margin-top: 20px;
 
-    color: #a099b4;
+    color: #9aa4b3;
 
     line-height: 1.7;
 
@@ -2033,7 +2033,7 @@ footer span {
         translateY(-3px);
 
     border-color:
-        #ff6314;
+        #ec1329;
 }
 
 .report-meta {
@@ -2047,7 +2047,7 @@ footer span {
     border-top:
         1px solid rgba(255,255,255,0.05);
 
-    color: #605975;
+    color: #60666e;
 
     font-size: 9px;
     font-weight: 700;
@@ -2062,7 +2062,7 @@ footer span {
 }
 
 .recent-report strong {
-    color: #ff6314;
+    color: #ec1329;
     font-size: 10px;
 }
 
@@ -2074,7 +2074,7 @@ footer span {
 .recent-report small {
     margin-left: auto;
 
-    color: #6b607d;
+    color: #5c626a;
 
     font-size: 9px;
 }
@@ -2135,15 +2135,15 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            #181224,
-            #0d0a14
+            #16181a,
+            #0c0d0e
         );
 
     border:
         1px solid rgba(255,255,255,0.07);
 
     border-left:
-        2px solid #ff6314;
+        2px solid #ec1329;
 }
 
 
@@ -2178,8 +2178,8 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            rgba(24,18,36,0.95),
-            rgba(12,9,18,0.95)
+            rgba(22,24,26,0.95),
+            rgba(11,12,13,0.95)
         );
 
     border:
@@ -2203,7 +2203,7 @@ footer span {
 
 
 .personnel-rank-header span {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 11px;
 
@@ -2225,12 +2225,12 @@ footer span {
     padding: 0 8px;
 
     background:
-        rgba(255,99,20,0.08);
+        rgba(236,19,41,0.08);
 
     border:
-        1px solid rgba(255,99,20,0.25);
+        1px solid rgba(236,19,41,0.25);
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 11px;
 }
@@ -2278,10 +2278,10 @@ footer span {
         translateY(-2px);
 
     border-color:
-        rgba(255,99,20,0.25);
+        rgba(236,19,41,0.25);
 
     background:
-        rgba(255,99,20,0.025);
+        rgba(236,19,41,0.025);
 }
 
 
@@ -2296,7 +2296,7 @@ footer span {
     border-radius: 50%;
 
     border:
-        2px solid rgba(255,99,20,0.25);
+        2px solid rgba(236,19,41,0.25);
 }
 
 
@@ -2325,7 +2325,7 @@ footer span {
 
 
 .personnel-info span {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 8px;
 
@@ -2338,7 +2338,7 @@ footer span {
 .personnel-info small {
     overflow: hidden;
 
-    color: #6c617f;
+    color: #5d636b;
 
     font-size: 9px;
 
@@ -2383,18 +2383,18 @@ footer span {
     padding: 14px 16px;
 
     background:
-        rgba(255,99,20, 0.035);
+        rgba(236,19,41, 0.035);
 
     border:
-        1px solid rgba(255,99,20, 0.12);
+        1px solid rgba(236,19,41, 0.12);
 
     border-left:
-        2px solid #ff6314;
+        2px solid #ec1329;
 }
 
 
 .admin-report-author span {
-    color: #6f6885;
+    color: #667487;
 
     font-size: 8px;
 
@@ -2412,7 +2412,7 @@ footer span {
 
 
 .admin-report-author small {
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 9px;
 
@@ -2430,21 +2430,21 @@ footer span {
 ========================================================= */
 
 .dashboard-body {
-    --diicot-bg: #08060c;
-    --diicot-bg-2: #0d0913;
-    --diicot-panel: rgba(19,14,28, 0.88);
-    --diicot-panel-2: rgba(24,18,36, 0.92);
+    --diicot-bg: #070809;
+    --diicot-bg-2: #0c0c0d;
+    --diicot-panel: rgba(17,18,20, 0.88);
+    --diicot-panel-2: rgba(22,24,26, 0.92);
 
-    --diicot-yellow: #f58146;
-    --diicot-yellow-light: #ffae86;
-    --diicot-yellow-dark: #b23b00;
+    --diicot-yellow: #e53f4f;
+    --diicot-yellow-light: #f04c5c;
+    --diicot-yellow-dark: #990c1a;
 
-    --diicot-text: #f7f5fa;
+    --diicot-text: #f7f7f8;
     --diicot-muted: #788392;
-    --diicot-muted-2: #605670;
+    --diicot-muted-2: #52585f;
 
     --diicot-border: rgba(255,255,255, 0.065);
-    --diicot-yellow-border: rgba(245,129,70, 0.22);
+    --diicot-yellow-border: rgba(229,63,79, 0.22);
 
     --diicot-radius: 12px;
 }
@@ -2464,19 +2464,19 @@ footer span {
     background:
         radial-gradient(
             circle at 80% 0%,
-            rgba(245,129,70, 0.055),
+            rgba(229,63,79, 0.055),
             transparent 28%
         ),
         radial-gradient(
             circle at 10% 50%,
-            rgba(79,57,116, 0.06),
+            rgba(72,76,83, 0.06),
             transparent 30%
         ),
         linear-gradient(
             145deg,
-            #08060c 0%,
-            #0b0811 45%,
-            #08060b 100%
+            #070809 0%,
+            #0a0b0c 45%,
+            #070708 100%
         );
 
     font-family:
@@ -2548,7 +2548,7 @@ footer span {
     padding: 0 28px;
 
     background:
-        rgba(9,6,13, 0.88);
+        rgba(8,8,9, 0.88);
 
     border-bottom:
         1px solid rgba(255,255,255,0.065);
@@ -2614,12 +2614,12 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            rgba(245,129,70,0.16),
-            rgba(245,129,70,0.03)
+            rgba(229,63,79,0.16),
+            rgba(229,63,79,0.03)
         );
 
     border:
-        1px solid rgba(245,129,70,0.32);
+        1px solid rgba(229,63,79,0.32);
 
     border-radius: 10px;
 
@@ -2629,7 +2629,7 @@ footer span {
     font-weight: 900;
 
     box-shadow:
-        inset 0 0 20px rgba(245,129,70,0.035),
+        inset 0 0 20px rgba(229,63,79,0.035),
         0 8px 24px rgba(0,0,0,0.28);
 }
 
@@ -2642,7 +2642,7 @@ footer span {
     inset: 5px;
 
     border:
-        1px solid rgba(245,129,70,0.08);
+        1px solid rgba(229,63,79,0.08);
 
     border-radius: 6px;
 }
@@ -2712,10 +2712,10 @@ footer span {
 
 .user-menu:hover {
     border-color:
-        rgba(245,129,70,0.22);
+        rgba(229,63,79,0.22);
 
     background:
-        rgba(245,129,70,0.025);
+        rgba(229,63,79,0.025);
 }
 
 
@@ -2728,7 +2728,7 @@ footer span {
     border-radius: 9px;
 
     border:
-        1px solid rgba(245,129,70,0.3);
+        1px solid rgba(229,63,79,0.3);
 
     box-shadow:
         0 5px 16px rgba(0,0,0,0.3);
@@ -2810,8 +2810,8 @@ footer span {
     background:
         linear-gradient(
             180deg,
-            rgba(11,8,17,0.96),
-            rgba(8,6,11,0.98)
+            rgba(10,11,12,0.96),
+            rgba(7,7,8,0.98)
         );
 
     border-right:
@@ -2831,7 +2831,7 @@ footer span {
     margin:
         2px 12px 12px;
 
-    color: #514960;
+    color: #464b51;
 
     font-size: 8px;
 
@@ -2891,7 +2891,7 @@ footer span {
 
 
 .sidebar-link:hover {
-    color: #ddd9e5;
+    color: #dddfe1;
 
     background:
         rgba(255,255,255,0.025);
@@ -2909,12 +2909,12 @@ footer span {
     background:
         linear-gradient(
             90deg,
-            rgba(245,129,70,0.10),
-            rgba(245,129,70,0.025)
+            rgba(229,63,79,0.10),
+            rgba(229,63,79,0.025)
         );
 
     border-color:
-        rgba(245,129,70,0.12);
+        rgba(229,63,79,0.12);
 }
 
 
@@ -2933,7 +2933,7 @@ footer span {
         var(--diicot-yellow);
 
     box-shadow:
-        0 0 12px rgba(245,129,70,0.7);
+        0 0 12px rgba(229,63,79,0.7);
 }
 
 
@@ -2952,7 +2952,7 @@ footer span {
     align-items: center;
     justify-content: center;
 
-    color: #605974;
+    color: #5f666e;
 
     font-size: 14px;
 
@@ -3107,7 +3107,7 @@ footer span {
     background:
         linear-gradient(
             var(--diicot-yellow),
-            rgba(245,129,70,0.15)
+            rgba(229,63,79,0.15)
         );
 }
 
@@ -3190,7 +3190,7 @@ footer span {
 .section-title h2 {
     margin: 0;
 
-    color: #f8f7fa;
+    color: #f8f8f9;
 
     font-size:
         clamp(25px, 2.5vw, 34px);
@@ -3235,8 +3235,8 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            rgba(23,17,34,0.94),
-            rgba(13,10,20,0.94)
+            rgba(21,22,24,0.94),
+            rgba(12,13,14,0.94)
         );
 
     border:
@@ -3269,7 +3269,7 @@ footer span {
     border-radius: 50%;
 
     background:
-        rgba(245,129,70,0.04);
+        rgba(229,63,79,0.04);
 
     filter:
         blur(3px);
@@ -3281,7 +3281,7 @@ footer span {
         translateY(-2px);
 
     border-color:
-        rgba(245,129,70,0.16);
+        rgba(229,63,79,0.16);
 
     box-shadow:
         0 16px 38px rgba(0,0,0,0.23);
@@ -3352,8 +3352,8 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            rgba(20,15,30,0.92),
-            rgba(13,9,19,0.94)
+            rgba(19,20,21,0.92),
+            rgba(12,12,13,0.94)
         );
 
     border:
@@ -3373,7 +3373,7 @@ footer span {
     border-bottom:
         1px solid rgba(255,255,255,0.055);
 
-    color: #d8d4df;
+    color: #d7d9dc;
 
     font-size: 9px;
 
@@ -3391,7 +3391,7 @@ footer span {
     padding:
         42px 18px;
 
-    color: #645a76;
+    color: #565c63;
 
     font-size: 10px;
 
@@ -3445,7 +3445,7 @@ footer span {
 
     outline: none;
 
-    color: #f0edf4;
+    color: #eff0f2;
 
     background:
         rgba(0,0,0,0.17);
@@ -3480,19 +3480,19 @@ footer span {
 .form-group textarea:focus,
 .form-group select:focus {
     background:
-        rgba(245,129,70,0.015);
+        rgba(229,63,79,0.015);
 
     border-color:
-        rgba(245,129,70,0.32);
+        rgba(229,63,79,0.32);
 
     box-shadow:
-        0 0 0 3px rgba(245,129,70,0.025);
+        0 0 0 3px rgba(229,63,79,0.025);
 }
 
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: #4f475e;
+    color: #44494f;
 }
 
 
@@ -3507,7 +3507,7 @@ footer span {
     color: #ffffff;
 
     background:
-        #110d1a;
+        #101112;
 }
 
 
@@ -3544,10 +3544,10 @@ footer span {
     color: var(--diicot-yellow);
 
     background:
-        rgba(245,129,70,0.06);
+        rgba(229,63,79,0.06);
 
     border:
-        1px solid rgba(245,129,70,0.18);
+        1px solid rgba(229,63,79,0.18);
 
     border-radius:
         6px;
@@ -3568,7 +3568,7 @@ footer span {
 
 
 #report-images::file-selector-button:hover {
-    color: #0a080f;
+    color: #090a0b;
 
     background:
         var(--diicot-yellow);
@@ -3576,7 +3576,7 @@ footer span {
 
 
 .upload-help {
-    color: #5a516a !important;
+    color: #4e5359 !important;
 
     font-size: 8px !important;
 
@@ -3609,13 +3609,13 @@ footer span {
 
     overflow: hidden;
 
-    color: #0b090f;
+    color: #0a0a0b;
 
     background:
         linear-gradient(
             135deg,
-            #ea6f31,
-            #ffa67a
+            #d92d3e,
+            #f04c5c
         );
 
     border: 0;
@@ -3624,7 +3624,7 @@ footer span {
         7px;
 
     box-shadow:
-        0 8px 25px rgba(245,129,70,0.10);
+        0 8px 25px rgba(229,63,79,0.10);
 
     font-family: inherit;
 
@@ -3649,7 +3649,7 @@ footer span {
         translateY(-1px);
 
     box-shadow:
-        0 11px 30px rgba(245,129,70,0.16);
+        0 11px 30px rgba(229,63,79,0.16);
 
     filter:
         brightness(1.05);
@@ -3736,8 +3736,8 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            rgba(22,16,32,0.93),
-            rgba(12,9,17,0.96)
+            rgba(20,21,23,0.93),
+            rgba(11,11,12,0.96)
         );
 
     border:
@@ -3771,7 +3771,7 @@ footer span {
         linear-gradient(
             90deg,
             var(--diicot-yellow),
-            rgba(245,129,70,0.08),
+            rgba(229,63,79,0.08),
             transparent 60%
         );
 
@@ -3784,7 +3784,7 @@ footer span {
         translateY(-2px);
 
     border-color:
-        rgba(245,129,70,0.13);
+        rgba(229,63,79,0.13);
 
     box-shadow:
         0 18px 45px rgba(0,0,0,0.24);
@@ -3809,10 +3809,10 @@ footer span {
     color: var(--diicot-yellow);
 
     background:
-        rgba(245,129,70,0.055);
+        rgba(229,63,79,0.055);
 
     border:
-        1px solid rgba(245,129,70,0.13);
+        1px solid rgba(229,63,79,0.13);
 
     border-radius:
         4px;
@@ -3829,7 +3829,7 @@ footer span {
     margin:
         11px 0 0;
 
-    color: #f5f4f8;
+    color: #f5f6f7;
 
     font-size: 17px;
 
@@ -3852,10 +3852,10 @@ footer span {
     color: #6ea97a;
 
     background:
-        rgba(79,151,125,0.055);
+        rgba(86,144,115,0.055);
 
     border:
-        1px solid rgba(89,161,135,0.13);
+        1px solid rgba(96,154,125,0.13);
 
     border-radius:
         5px;
@@ -3877,10 +3877,10 @@ footer span {
     border-radius: 50%;
 
     background:
-        #74ae99;
+        #7aa891;
 
     box-shadow:
-        0 0 8px rgba(116,174,153,0.45);
+        0 0 8px rgba(122,168,145,0.45);
 }
 
 
@@ -3953,7 +3953,7 @@ footer span {
         brightness(1.08);
 
     border-color:
-        rgba(245,129,70,0.28);
+        rgba(229,63,79,0.28);
 }
 
 
@@ -3975,7 +3975,7 @@ footer span {
     border-top:
         1px solid rgba(255,255,255,0.045);
 
-    color: #615772;
+    color: #545960;
 
     font-size: 8px;
 
@@ -4011,10 +4011,10 @@ footer span {
     color: var(--diicot-yellow);
 
     background:
-        rgba(245,129,70,0.05);
+        rgba(229,63,79,0.05);
 
     border:
-        1px solid rgba(245,129,70,0.11);
+        1px solid rgba(229,63,79,0.11);
 
     border-radius:
         4px;
@@ -4026,7 +4026,7 @@ footer span {
 
 
 .recent-report span {
-    color: #bbb7c8;
+    color: #b7bec8;
 
     font-size: 10px;
 
@@ -4035,7 +4035,7 @@ footer span {
 
 
 .recent-report small {
-    color: #5a5169;
+    color: #4d5259;
 
     font-size: 8px;
 }
@@ -4068,8 +4068,8 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            rgba(24,18,36,0.95),
-            rgba(13,10,20,0.95)
+            rgba(22,24,26,0.95),
+            rgba(12,13,14,0.95)
         );
 
     border:
@@ -4094,7 +4094,7 @@ footer span {
     border-radius: 50%;
 
     background:
-        rgba(245,129,70,0.04);
+        rgba(229,63,79,0.04);
 }
 
 
@@ -4135,8 +4135,8 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            rgba(20,15,30,0.94),
-            rgba(11,8,17,0.96)
+            rgba(19,20,21,0.94),
+            rgba(10,11,12,0.96)
         );
 
     border:
@@ -4186,7 +4186,7 @@ footer span {
 
     padding: 0 6px;
 
-    color: #dcd9e2;
+    color: #dbdde0;
 
     background:
         rgba(255,255,255,0.035);
@@ -4250,10 +4250,10 @@ footer span {
         translateY(-1px);
 
     background:
-        rgba(245,129,70,0.018);
+        rgba(229,63,79,0.018);
 
     border-color:
-        rgba(245,129,70,0.12);
+        rgba(229,63,79,0.12);
 }
 
 
@@ -4269,7 +4269,7 @@ footer span {
         9px;
 
     border:
-        1px solid rgba(245,129,70,0.2);
+        1px solid rgba(229,63,79,0.2);
 
     box-shadow:
         0 6px 15px rgba(0,0,0,0.25);
@@ -4289,7 +4289,7 @@ footer span {
 .personnel-info strong {
     overflow: hidden;
 
-    color: #efedf3;
+    color: #eff0f1;
 
     font-size: 10px;
 
@@ -4315,7 +4315,7 @@ footer span {
 .personnel-info small {
     overflow: hidden;
 
-    color: #615772;
+    color: #545960;
 
     font-size: 8px;
 
@@ -4357,10 +4357,10 @@ footer span {
         12px 14px;
 
     background:
-        rgba(245,129,70,0.025);
+        rgba(229,63,79,0.025);
 
     border:
-        1px solid rgba(245,129,70,0.095);
+        1px solid rgba(229,63,79,0.095);
 
     border-radius:
         7px;
@@ -4383,10 +4383,10 @@ footer span {
     color: var(--diicot-yellow);
 
     background:
-        rgba(245,129,70,0.055);
+        rgba(229,63,79,0.055);
 
     border:
-        1px solid rgba(245,129,70,0.12);
+        1px solid rgba(229,63,79,0.12);
 
     border-radius:
         6px;
@@ -4396,7 +4396,7 @@ footer span {
 
 
 .admin-report-author span {
-    color: #675d79;
+    color: #595f66;
 
     font-size: 7px;
 
@@ -4407,7 +4407,7 @@ footer span {
 
 
 .admin-report-author strong {
-    color: #f0eef3;
+    color: #eff0f2;
 
     font-size: 10px;
 
@@ -4416,7 +4416,7 @@ footer span {
 
 
 .admin-report-author small {
-    color: #a75025;
+    color: #922b35;
 
     font-size: 7px;
 
@@ -4433,7 +4433,7 @@ footer span {
         thin;
 
     scrollbar-color:
-        #3c3548 #0d0a13;
+        #34363b #0c0d0e;
 }
 
 
@@ -4445,13 +4445,13 @@ footer span {
 
 .dashboard-body *::-webkit-scrollbar-track {
     background:
-        #0d0a13;
+        #0c0d0e;
 }
 
 
 .dashboard-body *::-webkit-scrollbar-thumb {
     background:
-        #3d364a;
+        #35383d;
 
     border-radius:
         10px;
@@ -4563,7 +4563,7 @@ footer span {
         overflow-y: hidden;
 
         background:
-            rgba(9,6,13,0.95);
+            rgba(8,8,9,0.95);
 
         backdrop-filter:
             blur(18px);
@@ -4779,8 +4779,8 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            rgba(22,16,32, 0.96),
-            rgba(12,9,17, 0.98)
+            rgba(20,21,23, 0.96),
+            rgba(11,11,12, 0.98)
         );
 
     border:
@@ -4805,18 +4805,18 @@ footer span {
     background:
         radial-gradient(
             circle at 25% 20%,
-            rgba(245,129,70, 0.16),
+            rgba(229,63,79, 0.16),
             transparent 32%
         ),
         linear-gradient(
             120deg,
-            rgba(245,129,70, 0.07),
-            rgba(33,24,48, 0.10),
-            rgba(9,6,13, 0.1)
+            rgba(229,63,79, 0.07),
+            rgba(30,32,34, 0.10),
+            rgba(8,8,9, 0.1)
         );
 
     border-bottom:
-        1px solid rgba(245,129,70, 0.08);
+        1px solid rgba(229,63,79, 0.08);
 }
 
 
@@ -4853,7 +4853,7 @@ footer span {
     background:
         linear-gradient(
             90deg,
-            #f58146,
+            #e53f4f,
             transparent
         );
 }
@@ -4890,10 +4890,10 @@ footer span {
     border-radius: 20px;
 
     border:
-        3px solid #0e0a15;
+        3px solid #0d0e0f;
 
     outline:
-        1px solid rgba(245,129,70, 0.35);
+        1px solid rgba(229,63,79, 0.35);
 
     box-shadow:
         0 15px 35px rgba(0,0,0, 0.42);
@@ -4920,7 +4920,7 @@ footer span {
 
     margin-bottom: 7px;
 
-    color: #75aa97;
+    color: #7aa590;
 
     font-size: 7px;
 
@@ -4938,10 +4938,10 @@ footer span {
 
     border-radius: 50%;
 
-    background: #75aa97;
+    background: #7aa590;
 
     box-shadow:
-        0 0 10px rgba(117,170,151, 0.55);
+        0 0 10px rgba(122,165,144, 0.55);
 }
 
 
@@ -4982,10 +4982,10 @@ footer span {
         8px 11px;
 
     background:
-        rgba(245,129,70, 0.045);
+        rgba(229,63,79, 0.045);
 
     border:
-        1px solid rgba(245,129,70, 0.13);
+        1px solid rgba(229,63,79, 0.13);
 
     border-radius: 6px;
 }
@@ -5003,7 +5003,7 @@ footer span {
 
 
 .profile-rank-badge strong {
-    color: #f58146;
+    color: #e53f4f;
 
     font-size: 8px;
 
@@ -5049,8 +5049,8 @@ footer span {
     background:
         linear-gradient(
             145deg,
-            rgba(23,17,34, 0.94),
-            rgba(13,10,20, 0.96)
+            rgba(21,22,24, 0.94),
+            rgba(12,13,14, 0.96)
         );
 
     border:
@@ -5074,7 +5074,7 @@ footer span {
     border-radius: 50%;
 
     background:
-        rgba(245,129,70, 0.035);
+        rgba(229,63,79, 0.035);
 }
 
 
@@ -5090,7 +5090,7 @@ footer span {
 
 
 .profile-stat-card strong {
-    color: #f6f5f8;
+    color: #f6f6f7;
 
     font-size: 24px;
 
@@ -5146,7 +5146,7 @@ footer span {
 
     margin-bottom: 5px;
 
-    color: #f58146;
+    color: #e53f4f;
 
     font-size: 7px;
 
@@ -5159,7 +5159,7 @@ footer span {
 .profile-panel-heading h3 {
     margin: 0;
 
-    color: #f0eef3;
+    color: #eff0f2;
 
     font-size: 16px;
 
@@ -5172,7 +5172,7 @@ footer span {
 ========================================================= */
 
 .profile-help {
-    color: #605671 !important;
+    color: #53585f !important;
 
     font-size: 8px !important;
 
@@ -5223,7 +5223,7 @@ footer span {
 
 
 .profile-duties-header small {
-    color: #564d66;
+    color: #4a4f56;
 
     font-size: 7px;
 }
@@ -5235,13 +5235,13 @@ footer span {
     padding:
         0 11px;
 
-    color: #f58146;
+    color: #e53f4f;
 
     background:
-        rgba(245,129,70,0.04);
+        rgba(229,63,79,0.04);
 
     border:
-        1px solid rgba(245,129,70,0.13);
+        1px solid rgba(229,63,79,0.13);
 
     border-radius: 6px;
 
@@ -5260,9 +5260,9 @@ footer span {
 
 
 .profile-small-btn:hover {
-    color: #0c0a10;
+    color: #0b0b0c;
 
-    background: #f58146;
+    background: #e53f4f;
 }
 
 
@@ -5295,7 +5295,7 @@ footer span {
 
     outline: none;
 
-    color: #f0eef3;
+    color: #eff0f2;
 
     background:
         rgba(0,0,0,0.16);
@@ -5315,7 +5315,7 @@ footer span {
 
 .profile-duty-input:focus {
     border-color:
-        rgba(245,129,70,0.3);
+        rgba(229,63,79,0.3);
 }
 
 
@@ -5352,7 +5352,7 @@ footer span {
     padding:
         20px;
 
-    color: #5b516d;
+    color: #4f545a;
 
     background:
         rgba(0,0,0,0.10);
@@ -5378,7 +5378,7 @@ footer span {
 
     margin-top: 12px;
 
-    color: #f58146;
+    color: #e53f4f;
 
     font-size: 9px;
 
@@ -5429,13 +5429,13 @@ footer span {
 
     justify-content: center;
 
-    color: #f58146;
+    color: #e53f4f;
 
     background:
-        rgba(245,129,70,0.045);
+        rgba(229,63,79,0.045);
 
     border:
-        1px solid rgba(245,129,70,0.10);
+        1px solid rgba(229,63,79,0.10);
 
     border-radius: 7px;
 
@@ -5455,7 +5455,7 @@ footer span {
 
 
 .profile-activity-info span {
-    color: #f58146;
+    color: #e53f4f;
 
     font-size: 7px;
 
@@ -5468,7 +5468,7 @@ footer span {
 .profile-activity-info strong {
     overflow: hidden;
 
-    color: #d2cfda;
+    color: #cfd4da;
 
     font-size: 9px;
 
@@ -5481,7 +5481,7 @@ footer span {
 
 
 .profile-activity-info small {
-    color: #5b526c;
+    color: #4f545a;
 
     font-size: 7px;
 }
@@ -5586,7 +5586,7 @@ footer span {
     border:
         1px solid
         rgba(
-            255,99,20,
+            236,19,41,
             0.22
         );
 
@@ -5594,11 +5594,11 @@ footer span {
 
     background:
         rgba(
-            255,99,20,
+            236,19,41,
             0.05
         );
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-family: inherit;
 
@@ -5616,11 +5616,11 @@ footer span {
 
 
 .manage-rank-btn:hover {
-    background: #ff6314;
+    background: #ec1329;
 
-    color: #0c0912;
+    color: #0b0c0d;
 
-    border-color: #ff6314;
+    border-color: #ec1329;
 
     transform:
         translateY(-1px);
@@ -5692,8 +5692,8 @@ body.rank-modal-open {
     background:
         linear-gradient(
             145deg,
-            #140f1e,
-            #0d0a14
+            #131415,
+            #0c0d0e
         );
 
     border:
@@ -5728,7 +5728,7 @@ body.rank-modal-open {
     background:
         linear-gradient(
             90deg,
-            #ff6314,
+            #ec1329,
             transparent
         );
 }
@@ -5759,7 +5759,7 @@ body.rank-modal-open {
 
     margin-bottom: 6px;
 
-    color: #ff6314;
+    color: #ec1329;
 
     font-size: 8px;
 
@@ -5826,14 +5826,14 @@ body.rank-modal-open {
 
     background:
         rgba(
-            255,99,20,
+            236,19,41,
             0.035
         );
 
     border:
         1px solid
         rgba(
-            255,99,20,
+            236,19,41,
             0.11
         );
 
@@ -5853,7 +5853,7 @@ body.rank-modal-open {
 
 
 .rank-manager-member strong {
-    color: #f6f5f8;
+    color: #f6f6f7;
 
     font-size: 12px;
 }
@@ -5872,11 +5872,11 @@ body.rank-modal-open {
 
     border-left:
         2px solid
-        #ff6314;
+        #ec1329;
 
     background:
         rgba(
-            255,99,20,
+            236,19,41,
             0.035
         );
 
@@ -5909,7 +5909,7 @@ body.rank-modal-open {
 
 
 .rank-manager-message.success {
-    color: #71c4a5;
+    color: #79bc9b;
 }
 
 
