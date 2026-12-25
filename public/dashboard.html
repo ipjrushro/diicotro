@@ -12076,7 +12076,7 @@ h1,h2,h3{letter-spacing:-.4px}
                             <h3>CERERI CALLSIGN</h3>
                             <p>
                                 COORDONATOR+ poate verifica cererile și acorda
-                                callsign-uri D-01 — D-60.
+                                callsign-uri D-01 — D-99.
                             </p>
                             <span class="home-action-arrow">→</span>
                         </button>
@@ -13320,11 +13320,11 @@ h1,h2,h3{letter-spacing:-.4px}
                     <div class="docs-render-intro">
                         <span>CENTRU DE EVIDENȚĂ • DIICOT</span>
                         <h3>Personal într-un singur registru.</h3>
-                        <p>Call sign-urile D-01 – D-60 sunt așezate automat după nickname-ul Discord. Mutările eliberează slotul vechi.</p>
+                        <p>Call sign-urile D-01 – D-99 sunt așezate automat după nickname-ul Discord. Mutările eliberează slotul vechi.</p>
                     </div>
-                    <div class="docs-render-stat"><span>SLOTURI</span><strong id="docs-stat-slots">60</strong><small>D-01 — D-60</small></div>
+                    <div class="docs-render-stat"><span>SLOTURI</span><strong id="docs-stat-slots">99</strong><small>D-01 — D-99</small></div>
                     <div class="docs-render-stat"><span>OCUPATE</span><strong id="docs-stat-occupied">0</strong><small>membri sincronizați</small></div>
-                    <div class="docs-render-stat"><span>LIBERE</span><strong id="docs-stat-free">60</strong><small>disponibile</small></div>
+                    <div class="docs-render-stat"><span>LIBERE</span><strong id="docs-stat-free">99</strong><small>disponibile</small></div>
                 </div>
 
                 <div class="docs-toolbar">
@@ -13343,7 +13343,7 @@ h1,h2,h3{letter-spacing:-.4px}
                             class="personnel-summary"
                             style="margin:0;"
                         >
-                            <span>SLOTURI D-01 — D-60</span>
+                            <span>SLOTURI D-01 — D-99</span>
                             <strong>60</strong>
                         </span>
 
@@ -15682,7 +15682,7 @@ h1,h2,h3{letter-spacing:-.4px}
                         <h3>CERERE CALLSIGN</h3>
                         <p>
                             Solicită conducerii acordarea unui identificativ
-                            operațional D-01 — D-60.
+                            operațional D-01 — D-99.
                         </p>
                     </div>
                 </div>
@@ -17873,7 +17873,7 @@ const query =
                 .trim()
                 .toLowerCase();
 
-        // Afișăm registrul activ D-01..D-60. Sloturile D-30..D-60 sunt AGENT STAGIAR.
+        // Afișăm registrul activ D-01..D-99. Sloturile D-63..D-99 sunt AGENT STAGIAR.
         const getRankForDocsCallsign = callsign => {
             const match = String(callsign || "").trim().toUpperCase().match(/^D-(\d{1,2})$/);
             if (!match) return "";
@@ -18688,7 +18688,7 @@ const query =
                     }
 
                     docsSetMessage(
-                        `Sincronizare finalizată: schema D-01 — D-60 și gradele aferente au fost actualizate. ${Number(data.assigned || 0)} membri au fost asociați pe callsign.`,
+                        `Sincronizare finalizată: schema D-01 — D-99 și gradele aferente au fost actualizate. ${Number(data.assigned || 0)} membri au fost asociați pe callsign.`,
                         "success"
                     );
 
@@ -19067,7 +19067,7 @@ const query =
 
                     if (
                         (section === "admin" || section === "blacklist" || section === "complaints-admin") &&
-                        Number(currentUser?.rankLevel || 0) < 6
+                        Number(currentUser?.rankLevel || 0) < 10
                     ) {
                         return;
                     }
@@ -20695,7 +20695,7 @@ const query =
         if (!container) return;
 
         const canEdit =
-            Number(currentUser?.rankLevel || 0) >= 6;
+            Number(currentUser?.rankLevel || 0) >= 10;
 
         if (!(tmData.categories || []).length) {
             container.innerHTML =
@@ -25249,7 +25249,7 @@ const query =
                         "form-message error";
 
                     message.textContent =
-                        "Indicativ invalid. Folosește un număr între 01 și 80.";
+                        "Indicativ invalid. Folosește un număr între 01 și 99.";
 
                     return;
                 }
@@ -25263,14 +25263,14 @@ const query =
 
                 if (
                     number < 1 ||
-                    number > 60
+                    number > 99
                 ) {
 
                     message.className =
                         "form-message error";
 
                     message.textContent =
-                        "Indicativul trebuie să fie între D-01 și D-60.";
+                        "Indicativul trebuie să fie între D-01 și D-99.";
 
                     return;
                 }
@@ -25767,7 +25767,7 @@ const query =
     document.getElementById("leave-reset-btn")?.addEventListener("click", resetLeaveAllowances);
 
     function canManageLeaveAccess() {
-        return Number(currentUser?.rankLevel || 0) >= 6 ||
+        return Number(currentUser?.rankLevel || 0) >= 10 ||
             (Array.isArray(currentUser?.roles) &&
                 currentUser.roles.map(String).includes("1528758226407919639"));
     }
@@ -32053,7 +32053,7 @@ const query =
         .getElementById("admin-delete-all-reports")
         ?.addEventListener("click", async () => {
 
-            if (Number(currentUser?.rankLevel || 0) < 6) {
+            if (Number(currentUser?.rankLevel || 0) < 10) {
                 return;
             }
 
@@ -32498,7 +32498,7 @@ const query =
     }
 
     window.loadAdminComplaints = async function loadAdminComplaints() {
-        if (Number(currentUser?.rankLevel || 0) < 6) return;
+        if (Number(currentUser?.rankLevel || 0) < 10) return;
 
         const body = document.getElementById("complaints-admin-list");
         if (body) {
