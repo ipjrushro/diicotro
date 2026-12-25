@@ -266,20 +266,20 @@ const supabase = createClient(
 // GRADE DIICOT
 // ======================================================
 
-// Rolurile și nivelurile DIICOT sunt definite mai jos, în ordinea ierarhică actuală.
+// IMPORTANT: INSPECTOR ROLE IDS
+// INSPECTOR DIICOT           = 1528758226416435213 (level 5)
+// INSPECTOR PRINCIPAL DIICOT = 1528758226416435214 (level 6)
+// Nu inversa aceste două ID-uri.
 const DIICOT_ROLES = [
-    { id: "1528758226420633746", name: "PROCUROR ȘEF DIICOT", level: 13 },
-    { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT DIICOT", level: 12 },
-    { id: "1528758226420633744", name: "PROCUROR DIICOT", level: 11 },
-    { id: "1528758226416435219", name: "COORDONATOR DIICOT", level: 10 },
-    { id: "1528758226416435217", name: "COMISAR-ȘEF DIICOT", level: 9 },
-    { id: "1528758226416435216", name: "COMISAR DIICOT", level: 8 },
-    { id: "1584606731017789573", name: "SUB-COMISAR DIICOT", level: 7 },
-    { id: "1569348460950458368", name: "INSPECTOR PRINCIPAL DIICOT", level: 6 },
-    { id: "1528758226416435213", name: "INSPECTOR DIICOT", level: 5 },
-    { id: "1584606007970242651", name: "SUB-INSPECTOR DIICOT", level: 4 },
-    { id: "1528758226416435210", name: "AGENT PRINCIPAL DIICOT", level: 3 },
-    { id: "1584605756148162642", name: "AGENT OPERATIV DIICOT", level: 2 },
+    { id: "1528758226420633746", name: "PROCUROR ȘEF DIICOT", level: 9 },
+    { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT DIICOT", level: 8 },
+    { id: "1528758226420633744", name: "PROCUROR DIICOT", level: 7 },
+    { id: "1528758226416435214", name: "INSPECTOR PRINCIPAL DIICOT", level: 6 },
+    { id: "1528758226416435219", name: "COORDONATOR DIICOT", level: 6 },
+    { id: "1528758226416435217", name: "COMISAR-ȘEF DIICOT", level: 5 },
+    { id: "1528758226416435216", name: "COMISAR DIICOT", level: 4 },
+    { id: "1528758226416435213", name: "INSPECTOR DIICOT", level: 3 },
+    { id: "1528758226416435210", name: "AGENT PRINCIPAL DIICOT", level: 2 },
     { id: "1528758226407919644", name: "AGENT STAGIAR DIICOT", level: 1 }
 ];
 
@@ -2535,19 +2535,17 @@ function mapLeaveRequest(row) {
 
 function getDocsRankForSlot(number) {
     const slot = Number(number);
-    if (slot === 1) return { name: "PROCUROR ȘEF", level: 13 };
-    if (slot >= 2 && slot <= 3) return { name: "PROCUROR ȘEF ADJUNCT", level: 12 };
-    if (slot >= 4 && slot <= 5) return { name: "PROCUROR", level: 11 };
-    if (slot >= 6 && slot <= 7) return { name: "COORDONATOR", level: 10 };
-    if (slot >= 8 && slot <= 10) return { name: "COMISAR-ȘEF", level: 9 };
-    if (slot >= 11 && slot <= 14) return { name: "COMISAR", level: 8 };
-    if (slot >= 15 && slot <= 19) return { name: "SUB-COMISAR", level: 7 };
-    if (slot >= 20 && slot <= 24) return { name: "INSPECTOR PRINCIPAL", level: 6 };
-    if (slot >= 25 && slot <= 28) return { name: "INSPECTOR", level: 5 };
-    if (slot >= 29 && slot <= 34) return { name: "SUB-INSPECTOR", level: 4 };
-    if (slot >= 35 && slot <= 44) return { name: "AGENT PRINCIPAL", level: 3 };
-    if (slot >= 45 && slot <= 62) return { name: "AGENT OPERATIV", level: 2 };
-    if (slot >= 63 && slot <= 99) return { name: "AGENT STAGIAR", level: 1 };
+    // Conducerea D-01..D-07 rămâne neschimbată.
+    if (slot === 1) return { name: "PROCUROR ȘEF", level: 9 };
+    if (slot >= 2 && slot <= 3) return { name: "PROCUROR ȘEF ADJUNCT", level: 8 };
+    if (slot >= 4 && slot <= 5) return { name: "PROCUROR", level: 7 };
+    if (slot >= 6 && slot <= 7) return { name: "COORDONATOR", level: 6 };
+    if (slot >= 8 && slot <= 10) return { name: "COMISAR-ȘEF", level: 5 };
+    if (slot >= 11 && slot <= 14) return { name: "COMISAR", level: 4 };
+    if (slot >= 15 && slot <= 19) return { name: "SUB COMISAR", level: 3 };
+    if (slot >= 20 && slot <= 24) return { name: "INSPECTOR PRINCIPAL", level: 2 };
+    if (slot >= 25 && slot <= 29) return { name: "SUB INSPECTOR", level: 1 };
+    if (slot >= 30 && slot <= 99) return { name: "AGENT STAGIAR", level: -2 };
     return { name: "", level: 0 };
 }
 
@@ -2914,7 +2912,7 @@ function hasTesterAccess(user) {
         ? user.roles.map(String)
         : [];
 
-    return Number(user.rankLevel || 0) >= 10 ||
+    return Number(user.rankLevel || 0) >= 6 ||
         roles.includes(String(TESTER_DIICOT_ROLE_ID));
 }
 
@@ -2957,7 +2955,7 @@ function requireSanctionManager(req, res, next) {
 
 // ======================================================
 // ADMIN / CONDUCERE MIDDLEWARE
-// COORDONATOR DIICOT (level 10) sau mai sus; acces explicit pentru ID autorizat.
+// COORDONATOR DIICOT (level 6) sau mai sus; acces explicit pentru ID autorizat.
 // ======================================================
 // Acces separat pentru gestionarea concediilor/învoirilor:
  // conducerea DIICOT + Responsabil Învoiri/Demisii.
@@ -2972,7 +2970,7 @@ function requireLeaveManager(req, res, next) {
     const roles = Array.isArray(user.roles) ? user.roles.map(String) : [];
     const isLeaveResponsible = roles.includes("1528758226407919639");
     const isExplicitlyAuthorized = String(user.id || "") === "1315733546312142921";
-    const isCoordinatorOrAbove = Boolean(user.rankRoleId) && Number(user.rankLevel || 0) >= 10;
+    const isCoordinatorOrAbove = Boolean(user.rankRoleId) && Number(user.rankLevel || 0) >= 6;
     if (!isLeaveResponsible && !isExplicitlyAuthorized && !isCoordinatorOrAbove) {
         return res.status(403).json({
             error: "Doar conducerea DIICOT sau Responsabilul Învoiri/Demisii poate gestiona cererile."
@@ -2992,7 +2990,7 @@ function requireAdmin(req, res, next) {
     }
 
     const isExplicitlyAuthorized = String(user.id || "") === "1315733546312142921";
-    const isCoordinatorOrAbove = Boolean(user.rankRoleId) && Number(user.rankLevel || 0) >= 10;
+    const isCoordinatorOrAbove = Boolean(user.rankRoleId) && Number(user.rankLevel || 0) >= 6;
 
     if (!isExplicitlyAuthorized && !isCoordinatorOrAbove) {
         return res.status(403).json({
@@ -3496,7 +3494,7 @@ app.get(
             Number(
                 req.session.user.rankLevel ||
                 0
-            ) >= 10;
+            ) >= 6;
 
         const isTester =
             roles.includes(
@@ -9119,7 +9117,20 @@ app.get(
 
             // Grupăm Personal DIICOT după exact aceleași intervale ca DOCS.
             // Membrii fără Call Sign valid rămân grupați după rolul Discord.
-            const personnelRankOrder = DIICOT_ROLES.map(role => ({ name: role.name, level: role.level }));
+            const personnelRankOrder = [
+                { name: "PROCUROR ȘEF DIICOT", level: 9 },
+                { name: "PROCUROR ȘEF ADJUNCT DIICOT", level: 8 },
+                { name: "PROCUROR DIICOT", level: 7 },
+                { name: "COORDONATOR DIICOT", level: 6 },
+                { name: "COMISAR-ȘEF", level: 5 },
+                { name: "COMISAR", level: 4 },
+                { name: "SUB COMISAR", level: 3 },
+                { name: "INSPECTOR PRINCIPAL", level: 2 },
+                { name: "SUB INSPECTOR", level: 1 },
+                { name: "AGENT PRINCIPAL", level: 0 },
+                { name: "AGENT OPERATIV", level: -1 },
+                { name: "AGENT STAGIAR", level: -2 }
+            ];
 
             const grouped = personnelRankOrder
                 .map((rank, index) => ({
@@ -9475,7 +9486,7 @@ app.get(
                 Number(
                     req.session.user.rankLevel ||
                     0
-                ) >= 10 &&
+                ) >= 6 &&
                 !isOwnProfile;
 
 
@@ -10358,7 +10369,7 @@ app.patch(
                 .status(400)
                 .json({
                     error:
-                        "Callsign invalid. Folosește un număr între 01 și 80."
+                        "Callsign invalid. Folosește un număr între 01 și 99."
                 });
         }
 
@@ -10735,7 +10746,7 @@ app.get(
                     Number(
                         req.session.user.rankLevel ||
                         0
-                    ) >= 10,
+                    ) >= 6,
 
                 rows:
                     (
@@ -11672,7 +11683,7 @@ async function syncDocsInBatches(editorId, editorName) {
         const match = displayName.match(/\[?\b(D-\d{1,2})\b\]?/i);
         const slot = docsSlotFromCallsign(match?.[1]);
         if (!slot || !member.user?.id) continue;
-        // Pentru noile grade D-08..D-99, callsign-ul valid este criteriul DOCS;
+        // Pentru noile grade D-08..D-80, callsign-ul valid este criteriul DOCS;
         // rolurile noi pot fi adăugate separat când sunt disponibile ID-urile Discord.
         if (!diicotRank && slot.number < 8) continue;
 
@@ -14947,7 +14958,7 @@ app.get(
             return res.json({
                 permissions: {
                     leadership:
-                        Number(req.session.user?.rankLevel || 0) >= 10,
+                        Number(req.session.user?.rankLevel || 0) >= 6,
                     tester:
                         hasTesterAccess(req.session.user)
                 },
