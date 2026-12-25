@@ -34457,6 +34457,112 @@ html body .sidebar-link.active *{color:#fff!important}
  html body .home-action-card{border-radius:24px 24px 8px 8px!important}
 }
 @media(prefers-reduced-motion:reduce){html body *{animation:none!important;transition:none!important}}
+
+/* DIICOT COMMAND NAV — refined glass command bar */
+@media (min-width:761px){
+  html body .command-app{display:block!important;min-height:100vh}
+  html body .command-sidebar{
+    position:relative!important;inset:auto!important;transform:none!important;
+    width:auto!important;height:auto!important;min-height:0!important;
+    margin:16px 22px 12px!important;padding:14px 18px!important;
+    display:grid!important;
+    grid-template-columns:minmax(210px,250px) minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    align-items:center!important;column-gap:18px!important;row-gap:10px!important;
+    border:1px solid rgba(198,169,107,.24)!important;
+    border-top:2px solid #c6a96b!important;border-radius:20px!important;
+    background:linear-gradient(115deg,rgba(13,25,41,.97),rgba(17,21,30,.96) 58%,rgba(28,22,25,.94))!important;
+    box-shadow:0 18px 55px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.055)!important;
+    backdrop-filter:blur(24px) saturate(145%)!important;
+    overflow:visible!important;
+  }
+  html body .sidebar-brand{
+    grid-column:1!important;grid-row:1!important;flex:none!important;width:auto!important;
+    min-height:0!important;margin:0!important;padding:4px 10px 4px 2px!important;
+    display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;column-gap:10px!important;row-gap:2px!important;
+    align-items:center!important;justify-content:start!important;
+    border:0!important;border-right:1px solid rgba(198,169,107,.2)!important;
+    text-align:left!important;background:none!important;
+  }
+  html body .sidebar-brand .diicot-logo{
+    grid-column:1!important;grid-row:1 / span 2!important;width:46px!important;height:46px!important;
+    object-fit:contain!important;margin:0!important;
+  }
+  html body .sidebar-brand strong{
+    grid-column:2!important;grid-row:1!important;font-size:19px!important;line-height:1!important;
+    letter-spacing:.22em!important;color:#f5f2e9!important;
+    background:none!important;-webkit-text-fill-color:#f5f2e9!important;animation:none!important;
+  }
+  html body .sidebar-brand .command-name{
+    grid-column:2!important;grid-row:2!important;font-size:8px!important;letter-spacing:.18em!important;
+    color:#d5bd87!important;white-space:nowrap!important;
+  }
+  html body :is(.sidebar-brand .department-name,.sidebar-brand .v5-brand-quote){display:none!important}
+  html body .sidebar-nav{
+    grid-column:2!important;grid-row:1!important;flex:none!important;
+    display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+    align-items:center!important;align-content:center!important;justify-content:flex-start!important;
+    gap:5px!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important;
+  }
+  html body .sidebar-nav .sidebar-link{
+    flex:0 0 auto!important;width:auto!important;min-height:34px!important;height:34px!important;
+    padding:0 11px!important;border-radius:10px!important;border:1px solid transparent!important;
+    background:rgba(255,255,255,.018)!important;color:#bdc9d8!important;
+    font-size:9px!important;font-weight:800!important;letter-spacing:.045em!important;
+    white-space:nowrap!important;box-shadow:none!important;transform:none!important;
+  }
+  html body .sidebar-nav .sidebar-link:hover{
+    background:rgba(198,169,107,.09)!important;border-color:rgba(198,169,107,.25)!important;
+    color:#fff!important;transform:translateY(-1px)!important;
+  }
+  html body .sidebar-nav .sidebar-link.active{
+    color:#101a27!important;background:linear-gradient(120deg,#c6a96b,#e5d19f)!important;
+    border-color:rgba(245,224,174,.7)!important;box-shadow:0 6px 18px rgba(198,169,107,.18)!important;
+  }
+  html body .sidebar-nav .sidebar-link.active:after{display:none!important}
+  html body .sidebar-bottom{
+    grid-column:1 / -1!important;grid-row:2!important;flex:none!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-end!important;gap:7px!important;margin:0!important;padding:9px 2px 0!important;
+    border-top:1px solid rgba(198,169,107,.15)!important;
+  }
+  html body .sidebar-bottom .sidebar-link{
+    flex:0 0 auto!important;width:auto!important;min-height:30px!important;height:30px!important;
+    padding:0 12px!important;border-radius:9px!important;font-size:9px!important;
+    background:rgba(255,255,255,.025)!important;border:1px solid rgba(160,177,199,.14)!important;
+  }
+  html body .sidebar-bottom .sidebar-link.sidebar-home{color:#e4d3a9!important}
+  html body .sidebar-bottom .sidebar-link.sidebar-logout{color:#e6a0a0!important}
+  html body .sidebar-security,html body .sidebar-bottom>.sidebar-group-title{display:none!important}
+  html body .command-main{margin:0!important;width:100%!important;min-width:0!important}
+  html body .command-topbar{position:relative!important;inset:auto!important;width:auto!important;margin:0 22px!important}
+  html body .dashboard-content{padding-top:16px!important}
+}
+@media (min-width:761px) and (max-width:1180px){
+  html body .command-sidebar{grid-template-columns:1fr!important;row-gap:9px!important}
+  html body .sidebar-brand{grid-column:1!important;grid-row:1!important;border-right:0!important;border-bottom:1px solid rgba(198,169,107,.15)!important;padding-bottom:9px!important}
+  html body .sidebar-nav{grid-column:1!important;grid-row:2!important}
+  html body .sidebar-bottom{grid-column:1!important;grid-row:3!important}
+}
+@media (max-width:760px){
+  html body .command-sidebar{
+    background:linear-gradient(150deg,rgba(12,24,40,.99),rgba(20,20,28,.99))!important;
+    border:1px solid rgba(198,169,107,.28)!important;
+    border-top:2px solid #c6a96b!important;
+  }
+}
+/* Restore the original photographic welcome hero */
+html body #diicot-photo-hero.v5-overview-hero{
+  background-image:
+    linear-gradient(90deg,rgba(8,9,10,.88) 0%,rgba(8,9,10,.70) 25%,rgba(8,9,10,.34) 48%,rgba(8,9,10,.24) 65%,rgba(8,9,10,.68) 100%),
+    linear-gradient(180deg,rgba(9,10,11,.08) 0%,rgba(9,10,11,.12) 58%,rgba(9,10,11,.48) 100%),
+    url('/uploads/diicot-hero-bg.png?v=12')!important;
+  background-size:100% 100%,100% 100%,cover!important;
+  background-position:center,center,50% 49%!important;
+  background-repeat:no-repeat!important;
+}
+
 </style>
 </body>
 </html>
