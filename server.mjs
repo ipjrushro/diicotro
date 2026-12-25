@@ -12575,7 +12575,7 @@ app.post(
                 merged,
 
                 totalSlots:
-                    80
+                    99
             });
 
         }
