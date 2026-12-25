@@ -271,15 +271,18 @@ const supabase = createClient(
 // INSPECTOR PRINCIPAL DIICOT = 1528758226416435214 (level 6)
 // Nu inversa aceste două ID-uri.
 const DIICOT_ROLES = [
-    { id: "1528758226420633746", name: "PROCUROR ȘEF DIICOT", level: 9 },
-    { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT DIICOT", level: 8 },
-    { id: "1528758226420633744", name: "PROCUROR DIICOT", level: 7 },
-    { id: "1528758226416435214", name: "INSPECTOR PRINCIPAL DIICOT", level: 6 },
-    { id: "1528758226416435219", name: "COORDONATOR DIICOT", level: 6 },
-    { id: "1528758226416435217", name: "COMISAR-ȘEF DIICOT", level: 5 },
-    { id: "1528758226416435216", name: "COMISAR DIICOT", level: 4 },
-    { id: "1528758226416435213", name: "INSPECTOR DIICOT", level: 3 },
-    { id: "1528758226416435210", name: "AGENT PRINCIPAL DIICOT", level: 2 },
+    { id: "1528758226420633746", name: "PROCUROR ȘEF DIICOT", level: 13 },
+    { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT DIICOT", level: 12 },
+    { id: "1528758226420633744", name: "PROCUROR DIICOT", level: 11 },
+    { id: "1528758226416435219", name: "COORDONATOR DIICOT", level: 10 },
+    { id: "1528758226416435217", name: "COMISAR-ȘEF DIICOT", level: 9 },
+    { id: "1528758226416435216", name: "COMISAR DIICOT", level: 8 },
+    { id: "1584606731017789573", name: "SUB COMISAR DIICOT", level: 7 },
+    { id: "1569348460950458368", name: "INSPECTOR PRINCIPAL DIICOT", level: 6 },
+    { id: "1528758226416435213", name: "INSPECTOR DIICOT", level: 5 },
+    { id: "1584606007970242651", name: "SUB INSPECTOR DIICOT", level: 4 },
+    { id: "1528758226416435210", name: "AGENT PRINCIPAL DIICOT", level: 3 },
+    { id: "1584605756148162642", name: "AGENT OPERATIV DIICOT", level: 2 },
     { id: "1528758226407919644", name: "AGENT STAGIAR DIICOT", level: 1 }
 ];
 
@@ -292,13 +295,19 @@ const DIICOT_ROLES = [
 
 const REPORT_ORGANIZER_DEPARTMENTS = {
     DIICOT: [
-        { id: "1528758226416435213", name: "INSPECTOR DIICOT", weight: 1 },
-        { id: "1528758226416435216", name: "COMISAR DIICOT", weight: 2 },
-        { id: "1528758226416435217", name: "COMISAR-ȘEF DIICOT", weight: 3 },
-        { id: "1528758226416435219", name: "COORDONATOR DIICOT", weight: 4 },
-        { id: "1528758226420633744", name: "PROCUROR DIICOT", weight: 5 },
-        { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT DIICOT", weight: 6 },
-        { id: "1528758226420633746", name: "PROCUROR ȘEF DIICOT", weight: 7 }
+        { id: "1528758226407919644", name: "AGENT STAGIAR DIICOT", weight: 1 },
+        { id: "1584605756148162642", name: "AGENT OPERATIV DIICOT", weight: 2 },
+        { id: "1528758226416435210", name: "AGENT PRINCIPAL DIICOT", weight: 3 },
+        { id: "1584606007970242651", name: "SUB INSPECTOR DIICOT", weight: 4 },
+        { id: "1528758226416435213", name: "INSPECTOR DIICOT", weight: 5 },
+        { id: "1569348460950458368", name: "INSPECTOR PRINCIPAL DIICOT", weight: 6 },
+        { id: "1584606731017789573", name: "SUB COMISAR DIICOT", weight: 7 },
+        { id: "1528758226416435216", name: "COMISAR DIICOT", weight: 8 },
+        { id: "1528758226416435217", name: "COMISAR-ȘEF DIICOT", weight: 9 },
+        { id: "1528758226416435219", name: "COORDONATOR DIICOT", weight: 10 },
+        { id: "1528758226420633744", name: "PROCUROR DIICOT", weight: 11 },
+        { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT DIICOT", weight: 12 },
+        { id: "1528758226420633746", name: "PROCUROR ȘEF DIICOT", weight: 13 }
     ],
 
     POLITIE: [
@@ -2535,17 +2544,19 @@ function mapLeaveRequest(row) {
 
 function getDocsRankForSlot(number) {
     const slot = Number(number);
-    // Conducerea D-01..D-07 rămâne neschimbată.
-    if (slot === 1) return { name: "PROCUROR ȘEF", level: 9 };
-    if (slot >= 2 && slot <= 3) return { name: "PROCUROR ȘEF ADJUNCT", level: 8 };
-    if (slot >= 4 && slot <= 5) return { name: "PROCUROR", level: 7 };
-    if (slot >= 6 && slot <= 7) return { name: "COORDONATOR", level: 6 };
-    if (slot >= 8 && slot <= 10) return { name: "COMISAR-ȘEF", level: 5 };
-    if (slot >= 11 && slot <= 14) return { name: "COMISAR", level: 4 };
-    if (slot >= 15 && slot <= 19) return { name: "SUB COMISAR", level: 3 };
-    if (slot >= 20 && slot <= 24) return { name: "INSPECTOR PRINCIPAL", level: 2 };
-    if (slot >= 25 && slot <= 29) return { name: "SUB INSPECTOR", level: 1 };
-    if (slot >= 30 && slot <= 99) return { name: "AGENT STAGIAR", level: -2 };
+    if (slot === 1) return { name: "PROCUROR ȘEF", level: 13 };
+    if (slot >= 2 && slot <= 3) return { name: "PROCUROR ȘEF ADJUNCT", level: 12 };
+    if (slot >= 4 && slot <= 5) return { name: "PROCUROR", level: 11 };
+    if (slot >= 6 && slot <= 7) return { name: "COORDONATOR", level: 10 };
+    if (slot >= 8 && slot <= 10) return { name: "COMISAR-ȘEF", level: 9 };
+    if (slot >= 11 && slot <= 14) return { name: "COMISAR", level: 8 };
+    if (slot >= 15 && slot <= 19) return { name: "SUB COMISAR", level: 7 };
+    if (slot >= 20 && slot <= 24) return { name: "INSPECTOR PRINCIPAL", level: 6 };
+    if (slot >= 25 && slot <= 28) return { name: "INSPECTOR", level: 5 };
+    if (slot >= 29 && slot <= 34) return { name: "SUB INSPECTOR", level: 4 };
+    if (slot >= 35 && slot <= 44) return { name: "AGENT PRINCIPAL", level: 3 };
+    if (slot >= 45 && slot <= 62) return { name: "AGENT OPERATIV", level: 2 };
+    if (slot >= 63 && slot <= 99) return { name: "AGENT STAGIAR", level: 1 };
     return { name: "", level: 0 };
 }
 
@@ -11683,7 +11694,7 @@ async function syncDocsInBatches(editorId, editorName) {
         const match = displayName.match(/\[?\b(D-\d{1,2})\b\]?/i);
         const slot = docsSlotFromCallsign(match?.[1]);
         if (!slot || !member.user?.id) continue;
-        // Pentru noile grade D-08..D-80, callsign-ul valid este criteriul DOCS;
+        // Pentru noile grade D-08..D-99, callsign-ul valid este criteriul DOCS;
         // rolurile noi pot fi adăugate separat când sunt disponibile ID-urile Discord.
         if (!diicotRank && slot.number < 8) continue;
 
